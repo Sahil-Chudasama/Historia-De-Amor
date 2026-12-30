@@ -449,7 +449,7 @@
             width: 100vw;
             height: 100vh;
             height: 100dvh;
-            background: rgba(255, 240, 245, 0.38);
+            background: radial-gradient(circle at center, rgba(61, 36, 49, 0.56) 0%, rgba(39, 22, 32, 0.68) 62%, rgba(23, 13, 19, 0.76) 100%);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             z-index: 9999999;
@@ -768,7 +768,7 @@
             padding: 18px 16px 16px 16px;
             border-radius: 26px;
             background: linear-gradient(165deg, rgba(44, 21, 33, 0.97) 0%, rgba(28, 14, 22, 0.98) 100%);
-            border: rgba(255, 165, 190, 0.35);
+            border: 1.5px solid rgba(255, 165, 190, 0.35);
             box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 42, 95, 0.25);
             animation: modalCardEntrance 0.32s var(--ease-spring);
         }
@@ -887,8 +887,13 @@
         }
 
         .memory-nav-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
             min-height: 40px;
             padding: 0 18px;
+            line-height: 1;
             border-radius: 999px;
             border: 1.5px solid rgba(255, 165, 190, 0.35);
             background: rgba(255, 255, 255, 0.14);
@@ -915,21 +920,18 @@
 
         .memory-nav-btn.primary,
         .memory-nav-btn.primary:disabled,
-        .memory-nav-btn.primary:disabled:hover,
-        .memory-nav-btn.primary:disabled:active,
-        .memory-nav-btn.primary:disabled:focus {
+        .memory-nav-btn.primary:hover,
+        .memory-nav-btn.primary:active,
+        .memory-nav-btn.primary:focus,
+        .memory-nav-btn.primary:focus-visible {
             opacity: 1;
             cursor: pointer;
-            background:
-                linear-gradient(135deg, rgba(255, 225, 235, 0.26) 0%, rgba(255, 255, 255, 0) 45%, rgba(255, 195, 212, 0.18) 100%),
-                linear-gradient(125deg, #5e2338 0%, #9b3d5b 52%, #6d263e 100%);
+            background: #9b3d5b;
             color: #ffffff;
             border: 1.5px solid rgba(255, 195, 212, 0.72);
-            box-shadow:
-                0 6px 18px rgba(150, 59, 88, 0.42),
-                0 0 12px rgba(255, 155, 185, 0.28),
-                inset 0 1px 0 rgba(255, 255, 255, 0.32);
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+            box-shadow: none;
+            text-shadow: none;
+            outline: none;
         }
 
         .memory-nav-btn.primary:hover:not(:disabled) {
@@ -940,12 +942,18 @@
                 inset 0 1px 0 rgba(255, 255, 255, 0.42);
         }
 
-        .memory-nav-btn.primary.is-tapped {
-            transform: scale(0.96);
+        .memory-nav-btn.primary:active {
+            transform: scale(0.97);
+            background: #84314c;
+        }
+
+        .memory-nav-btn.primary:focus,
+        .memory-nav-btn.primary:focus-visible {
             box-shadow:
-                0 8px 22px rgba(150, 59, 88, 0.55),
-                0 0 16px rgba(255, 175, 200, 0.45),
-                inset 0 1px 0 rgba(255, 255, 255, 0.42);
+                0 6px 18px rgba(150, 59, 88, 0.42),
+                0 0 12px rgba(255, 155, 185, 0.28),
+                inset 0 1px 0 rgba(255, 255, 255, 0.32);
+            outline: none;
         }
 
         .memory-helper-hint {
@@ -1150,6 +1158,22 @@
         .video-modal-content.video-box-container {
             background: #000000;
             padding: 8px;
+        }
+
+        .video-modal-content.video-box-container.music-video-frame {
+            width: min(720px, 94vw);
+            max-width: 720px;
+            padding: 10px;
+            background: #0b0f17;
+        }
+
+        .video-modal-content.video-box-container.music-video-frame video {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            max-height: 76dvh;
+            object-fit: contain;
+            border-radius: 14px;
+            background: #000000;
         }
 
         /* Portrait 9:16 Gift Video Reveal Frame */
@@ -1482,28 +1506,34 @@
         }
 
         .view-certificate-btn {
-            background: linear-gradient(135deg, #ff2a5f 0%, #ff758f 100%);
-            color: #ffffff;
-            border: none;
+            background: linear-gradient(145deg, #b44c6c 0%, #9b3d5b 58%, #772a43 100%);
+            color: #fff5f7;
+            border: 1.5px solid rgba(255, 195, 212, 0.72);
             padding: 12px 36px;
             min-height: 46px;
             border-radius: 999px;
             font-size: 1rem;
             font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 8px 22px rgba(255, 42, 95, 0.4);
-            transition: transform 0.25s var(--ease-bounce), box-shadow 0.25s ease;
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.35),
+                inset 0 1px 0 rgba(255, 232, 238, 0.25);
+            transition: transform 0.25s var(--ease-bounce), box-shadow 0.25s ease, background 0.25s ease;
         }
 
         @media (hover: hover) {
             .view-certificate-btn:hover {
-                transform: translateY(-2px) scale(1.04);
-                box-shadow: 0 12px 26px rgba(255, 42, 95, 0.52);
+                transform: translateY(-2px) scale(1.03);
+                background: linear-gradient(145deg, #c65879 0%, #a84464 58%, #84314c 100%);
+                box-shadow:
+                    0 12px 24px rgba(0, 0, 0, 0.42),
+                    0 0 14px rgba(255, 175, 200, 0.28);
             }
         }
 
         .view-certificate-btn:active {
-            transform: scale(0.95);
+            transform: scale(0.96);
+            background: #84314c;
         }
 
         .heart-rain-layer {
@@ -2484,8 +2514,8 @@
         html.is-ios .memory-modal,
         html.is-ios .gift-opening-overlay,
         html.is-ios .envelope-overlay {
-            backdrop-filter: blur(5px);
-            -webkit-backdrop-filter: blur(5px);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
         }
 
         .video-modal-content.media-choice-card {
@@ -2499,24 +2529,26 @@
             border: 1.5px solid rgba(244, 199, 196, 0.36);
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68), 0 0 26px rgba(214, 114, 134, 0.18);
             color: #fff3ef;
+            overflow: visible;
         }
 
         .media-close-btn {
             position: absolute;
-            top: 14px;
-            right: 14px;
+            top: -12px;
+            right: -12px;
             width: 34px;
             height: 34px;
             border-radius: 50%;
             border: 1px solid rgba(244, 199, 196, 0.28);
             background: rgba(255, 243, 239, 0.06);
             color: rgba(255, 243, 239, 0.82);
-            font-size: 21px;
+            font-size: 20px;
             line-height: 1;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
+            z-index: 100001;
             transition: background 0.2s ease, transform 0.2s var(--ease-spring);
         }
 
@@ -2985,7 +3017,7 @@
                 <button type="button" class="memory-nav-btn primary" onclick="replayMemoriesFromStart()">Replay Memories</button>
             </div>
 
-            <div id="memoryHelperHint" class="memory-helper-hint">(scratch for reveal memory)</div>
+            <div id="memoryHelperHint" class="memory-helper-hint">(Scratch for Reveal Memory)</div>
 
             <!-- Navigation Controls -->
             <div class="memory-controls-row">
@@ -2998,7 +3030,7 @@
     <!-- Music Option Choice Modal ("Watch" or "Listen") -->
     <div id="musicChoiceModal" class="video-modal" role="dialog" aria-modal="true" aria-label="Music Options">
         <div class="video-modal-content media-choice-card">
-            <button type="button" class="media-close-btn" onclick="closeMusicChoiceModal()" aria-label="Close">&times;</button>
+            <button type="button" class="close-modal-btn media-close-btn" onclick="closeMusicChoiceModal()" aria-label="Close">&times;</button>
 
             <h3 class="media-choice-title">🎵 Music Options 🎶</h3>
             <p class="media-choice-subtitle">What would you like to watch or listen to?</p>
@@ -3021,7 +3053,7 @@
 
     <!-- Direct Movie Song Video Selection Modal -->
     <div id="musicVideoModal" class="video-modal">
-        <div class="video-modal-content video-box-container">
+        <div class="video-modal-content video-box-container music-video-frame">
             <div class="close-modal-btn" onclick="closeMusicVideoModal()">&times;</div>
             <video id="musicSelectionVideo" controls controlsList="nodownload" playsinline preload="none">
                 Your browser does not support the video tag.
@@ -3939,11 +3971,11 @@
             if (nextMemoryBtn) {
                 nextMemoryBtn.style.display = "";
                 nextMemoryBtn.disabled = false;
-                nextMemoryBtn.innerText = currentStep === memories.length - 1 ? "More →" : "Next →";
+                nextMemoryBtn.innerText = "Next →";
             }
             if (memoryHelperHint) {
                 memoryHelperHint.style.display = "block";
-                memoryHelperHint.innerText = "(scratch for reveal memory)";
+                memoryHelperHint.innerText = "(Scratch for Reveal Memory)";
             }
 
             buildMemoryPills();
@@ -3986,27 +4018,9 @@
             }
         }
 
-        let nextBtnResetTimer = null;
-
-        function flashNextButtonState() {
-            if (!nextMemoryBtn) return;
-            clearTimeout(nextBtnResetTimer);
-            nextMemoryBtn.classList.remove("is-tapped");
-            void nextMemoryBtn.offsetWidth;
-            nextMemoryBtn.classList.add("is-tapped");
-
-            try {
-                nextMemoryBtn.blur();
-            } catch (err) {}
-
-            nextBtnResetTimer = setTimeout(() => {
-                nextMemoryBtn.classList.remove("is-tapped");
-            }, 220);
-        }
-
         function goToNextMemory() {
+            if (nextMemoryBtn) nextMemoryBtn.blur();
             if (isEndCardActive) return;
-            flashNextButtonState();
             if (currentStep < memories.length - 1) {
                 jumpToMemory(currentStep + 1);
             } else {
